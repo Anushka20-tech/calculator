@@ -1,0 +1,146 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background: linear-gradient(135deg, #c0a3de 0%, #c4d3ed 100%);
+    padding: 20px;
+}
+
+.calculator-container {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border-radius: 20px;
+    padding: 30px;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.2);
+    text-align: center;
+    max-width: 440px;
+    width: 100%;
+}
+
+.calculator-title {
+    color: white;
+    margin-bottom: 20px;
+    font-size: 28px;
+    font-weight: 600;
+    text-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+}
+
+.calculator {
+    background-color: #e2c6ae; /* Copper Moon */
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    padding: 25px;
+    width: 100%;
+}
+
+.display {
+    background-color: #edb6d0; /* Meadow Flower */
+    border-radius: 10px;
+    color: #fff;
+    font-size: 2.5rem;
+    font-weight: 300;
+    margin-bottom: 20px;
+    padding: 20px;
+    text-align: right;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    box-shadow: inset 0 0 10px rgba(0, 0, 0, 0.2);
+    height: 80px;
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+}
+
+.buttons {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    grid-gap: 15px;
+}
+
+button {
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1.5rem;
+    height: 70px;
+    outline: none;
+    transition: all 0.2s ease;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+button:active {
+    transform: scale(0.95);
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+}
+
+.number {
+    background-color: #281822; /* Kurobeni */
+    color: #fff;
+}
+
+.operator {
+    background-color: #48192E; /* Blackberry */
+    color: #fff;
+}
+
+.equals {
+    background-color: #947885; /* Meadow Flower */
+    color: #fff;
+}
+
+.clear, .delete {
+    background-color: #8B4513;
+    color: #fff;
+}
+
+/* Zero button should span two columns */
+button[data-value="0"] {
+    grid-column: span 2;
+    border-radius: 35px;
+}
+
+/* Add some hover effects */
+button:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+}
+
+.calculator-footer {
+    color: white;
+    margin-top: 20px;
+    font-size: 14px;
+    opacity: 0.8;
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+    .calculator {
+        padding: 15px;
+    }
+    
+    button {
+        height: 60px;
+        font-size: 1.2rem;
+    }
+    
+    .display {
+        font-size: 2rem;
+        height: 70px;
+        padding: 15px;
+    }
+    
+    .calculator-title {
+        font-size: 24px;
+    }
+}
